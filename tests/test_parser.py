@@ -2,7 +2,12 @@
 
 import json
 
-from src.parser import extract_json_data, parse_price_string, parse_pricing_data
+from src.parser import (
+    _infer_instance_info,
+    extract_json_data,
+    parse_price_string,
+    parse_pricing_data,
+)
 
 
 def _page_with_fields(fields: dict) -> str:
@@ -129,9 +134,33 @@ def test_new_region_names_are_mapped():
         "US East (Dallas) Local Zone": "us-east-1-dfw-2a",
         "US East (Atlanta) Local Zone": "us-east-1-atl-2a",
         "US West (Phoenix) Local Zone": "us-west-2-phx-2a",
+        "US East (South Bend) Local Zone": "us-east-2-sbn-1a",
         "AWS GovCloud (US-East)": "us-gov-east-1",
         "AWS GovCloud (US-West)": "us-gov-west-1",
     }
     for region, code in expected.items():
         result = parse_pricing_data(_rows_for_region(region))
         assert result["p5e.48xlarge"].pricing[0].region_code == code, region
+
+
+def test_rubin_and_trn3_instance_info():
+    expected = {
+        "p7-rubin.48xlarge": ("P7-Rubin", "Rubin", 8),
+        "u-p7-verarubinx72": ("P7-VeraRubin", "Rubin", 72),
+        "u-p7n-verarubinx72": ("P7n-VeraRubin", "Rubin", 72),
+        "u-trn3x64": ("Trn3", "Trainium3", 64),
+    }
+    for instance_type, info in expected.items():
+        rows = [
+            {
+                "instance_type": instance_type,
+                "region": "US East (Ohio)",
+                "price": "$286.08 USD ($4.47 USD)",
+                "heading": "Pricing",
+            }
+        ]
+        it = parse_pricing_data(rows)[instance_type]
+        got = (it.instance_family, it.accelerator_type, it.accelerator_count)
+        assert got == info, instance_type
+        # The name-based fallback must agree with the table.
+        assert _infer_instance_info(instance_type) == info, instance_type

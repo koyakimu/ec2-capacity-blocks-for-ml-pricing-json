@@ -51,9 +51,15 @@ REGION_NAME_TO_CODE = {
     "US East (Dallas) Local Zone": "us-east-1-dfw-2a",
     "US East (Atlanta) Local Zone": "us-east-1-atl-2a",
     "US West (Phoenix) Local Zone": "us-west-2-phx-2a",
+    "US East (South Bend) Local Zone": "us-east-2-sbn-1a",
 }
 
 INSTANCE_TYPE_INFO: dict[str, dict] = {
+    # P7-VeraRubin / P7n-VeraRubin (UltraServer) - Rubin
+    "u-p7-verarubinx72": {"family": "P7-VeraRubin", "accelerator": "Rubin", "count": 72},
+    "u-p7n-verarubinx72": {"family": "P7n-VeraRubin", "accelerator": "Rubin", "count": 72},
+    # P7-Rubin
+    "p7-rubin.48xlarge": {"family": "P7-Rubin", "accelerator": "Rubin", "count": 8},
     # P6e (UltraServer) - GB200
     "u-p6e-gb200x72": {"family": "P6e", "accelerator": "GB200", "count": 72},
     "u-p6e-gb200x36": {"family": "P6e", "accelerator": "GB200", "count": 36},
@@ -75,6 +81,8 @@ INSTANCE_TYPE_INFO: dict[str, dict] = {
     "trn1.32xlarge": {"family": "Trn1", "accelerator": "Trainium", "count": 16},
     "trn2.3xlarge": {"family": "Trn2", "accelerator": "Trainium2", "count": 1},
     "trn2.48xlarge": {"family": "Trn2", "accelerator": "Trainium2", "count": 16},
+    # Trn3 (UltraServer)
+    "u-trn3x64": {"family": "Trn3", "accelerator": "Trainium3", "count": 64},
 }
 
 
@@ -259,8 +267,19 @@ def parse_pricing_data(json_data: list[dict]) -> dict[str, InstanceTypePricing]:
 
 
 def _infer_instance_info(instance_type: str) -> tuple[str, str, int]:
-    """Infer instance family, accelerator type, and count from instance type name."""
-    if instance_type.startswith("p5en"):
+    """Infer instance family, accelerator type, and count from instance type name.
+
+    Check longer prefixes first: "u-p7n" before "u-p7", "p5en" before "p5e".
+    """
+    if instance_type.startswith("u-p7n-verarubin"):
+        return "P7n-VeraRubin", "Rubin", _ultraserver_count(instance_type)
+    elif instance_type.startswith("u-p7-verarubin"):
+        return "P7-VeraRubin", "Rubin", _ultraserver_count(instance_type)
+    elif instance_type.startswith("p7-rubin"):
+        return "P7-Rubin", "Rubin", 8
+    elif instance_type.startswith("u-trn3"):
+        return "Trn3", "Trainium3", _ultraserver_count(instance_type)
+    elif instance_type.startswith("p5en"):
         return "P5en", "H200", 8
     elif instance_type.startswith("p5e"):
         return "P5e", "H200", 8
@@ -287,3 +306,9 @@ def _infer_instance_info(instance_type: str) -> tuple[str, str, int]:
     elif instance_type.startswith("trn1"):
         return "Trn1", "Trainium", 16
     return "Unknown", "Unknown", 0
+
+
+def _ultraserver_count(instance_type: str) -> int:
+    """Return N from an UltraServer type name ending in xN (e.g. u-trn3x64), else 0."""
+    match = re.search(r"x(\d+)$", instance_type)
+    return int(match.group(1)) if match else 0

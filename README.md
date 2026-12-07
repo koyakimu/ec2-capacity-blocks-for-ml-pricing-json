@@ -5,7 +5,7 @@ Amazon EC2 Capacity Blocks for MLの料金データを自動取得してJSON形�
 ## データソース
 
 - **URL**: https://aws.amazon.com/ec2/capacityblocks/pricing/
-- **更新頻度**: 毎月1日（GitHub Actionsによる自動更新）
+- **更新頻度**: 毎日 08:23 UTC（GitHub Actionsによる自動更新。価格に変更が無くても `metadata.last_updated` は毎回進む）
 
 ## 出力ファイル
 

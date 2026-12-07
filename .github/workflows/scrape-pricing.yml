@@ -2,7 +2,9 @@ name: Scrape EC2 Capacity Blocks Pricing
 
 on:
   schedule:
-    - cron: '0 0 1 * *'  # Run on the 1st of each month at 00:00 UTC
+    # Daily at 08:23 UTC, off the top of the hour (scheduled runs at :00 are often
+    # delayed). Runs before the aws-gpu-quick-reference daily update (09:17 UTC).
+    - cron: '23 8 * * *'
   workflow_dispatch:  # Allow manual triggers
 
 permissions:
@@ -29,6 +31,9 @@ jobs:
       - name: Run scraper
         run: python -m src.scraper
 
+      # metadata.last_updated changes on every successful scrape, so this commits
+      # (and notifies) once a day even when prices are unchanged. The consumer
+      # shows the date of last_updated as "CB prices last checked".
       - name: Check for changes
         id: changes
         run: |
