@@ -1,10 +1,49 @@
 {
   "metadata": {
-    "last_updated": "2026-12-01T14:32:59Z",
+    "last_updated": "2026-12-08T03:43:39Z",
     "source_url": "https://aws.amazon.com/ec2/capacityblocks/pricing/",
     "version": "1.0.0"
   },
   "instance_types": {
+    "u-p7-verarubinx72": {
+      "instance_family": "P7-VeraRubin",
+      "accelerator_type": "Rubin",
+      "accelerator_count": 72,
+      "pricing": [
+        {
+          "region": "US East (N. Virginia)",
+          "region_code": "us-east-1",
+          "hourly_rate_usd": 2082.96,
+          "accelerator_hourly_rate_usd": 28.93
+        }
+      ]
+    },
+    "u-p7n-verarubinx72": {
+      "instance_family": "P7n-VeraRubin",
+      "accelerator_type": "Rubin",
+      "accelerator_count": 72,
+      "pricing": [
+        {
+          "region": "US East (N. Virginia)",
+          "region_code": "us-east-1",
+          "hourly_rate_usd": 2082.96,
+          "accelerator_hourly_rate_usd": 28.93
+        }
+      ]
+    },
+    "p7-rubin.48xlarge": {
+      "instance_family": "P7-Rubin",
+      "accelerator_type": "Rubin",
+      "accelerator_count": 8,
+      "pricing": [
+        {
+          "region": "US West (Oregon)",
+          "region_code": "us-west-2",
+          "hourly_rate_usd": 206.67,
+          "accelerator_hourly_rate_usd": 25.834
+        }
+      ]
+    },
     "u-p6e-gb200x72": {
       "instance_family": "P6e",
       "accelerator_type": "GB200",
@@ -483,12 +522,6 @@
       "accelerator_count": 1,
       "pricing": [
         {
-          "region": "South America (Sao Paulo)",
-          "region_code": "sa-east-1",
-          "hourly_rate_usd": 2.235,
-          "accelerator_hourly_rate_usd": 2.235
-        },
-        {
           "region": "Asia Pacific (Hyderabad)",
           "region_code": "ap-south-2",
           "hourly_rate_usd": 2.235,
@@ -497,6 +530,12 @@
         {
           "region": "Australia (Melbourne)",
           "region_code": "ap-southeast-4",
+          "hourly_rate_usd": 2.235,
+          "accelerator_hourly_rate_usd": 2.235
+        },
+        {
+          "region": "South America (Sao Paulo)",
+          "region_code": "sa-east-1",
           "hourly_rate_usd": 2.235,
           "accelerator_hourly_rate_usd": 2.235
         }
@@ -567,6 +606,25 @@
           "region_code": "us-east-2",
           "hourly_rate_usd": 35.7608,
           "accelerator_hourly_rate_usd": 2.235
+        }
+      ]
+    },
+    "u-trn3x64": {
+      "instance_family": "Trn3",
+      "accelerator_type": "Trainium3",
+      "accelerator_count": 64,
+      "pricing": [
+        {
+          "region": "US East (Ohio)",
+          "region_code": "us-east-2",
+          "hourly_rate_usd": 286.08,
+          "accelerator_hourly_rate_usd": 4.47
+        },
+        {
+          "region": "US East (South Bend) Local Zone",
+          "region_code": "us-east-2-sbn-1a",
+          "hourly_rate_usd": 286.08,
+          "accelerator_hourly_rate_usd": 4.47
         }
       ]
     }
