@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_updated": "2026-12-08T20:31:39Z",
+    "last_updated": "2026-12-09T23:30:31Z",
     "source_url": "https://aws.amazon.com/ec2/capacityblocks/pricing/",
     "version": "1.0.0"
   },
@@ -76,14 +76,26 @@
       "accelerator_count": 8,
       "pricing": [
         {
-          "region": "Europe (London)",
-          "region_code": "eu-west-2",
+          "region": "Asia Pacific (Tokyo)",
+          "region_code": "ap-northeast-1",
+          "hourly_rate_usd": 129.168,
+          "accelerator_hourly_rate_usd": 16.146
+        },
+        {
+          "region": "Asia Pacific (Malaysia)",
+          "region_code": "unknown",
           "hourly_rate_usd": 129.168,
           "accelerator_hourly_rate_usd": 16.146
         },
         {
           "region": "Asia Pacific (Jakarta)",
           "region_code": "ap-southeast-3",
+          "hourly_rate_usd": 129.168,
+          "accelerator_hourly_rate_usd": 16.146
+        },
+        {
+          "region": "Europe (London)",
+          "region_code": "eu-west-2",
           "hourly_rate_usd": 129.168,
           "accelerator_hourly_rate_usd": 16.146
         },
